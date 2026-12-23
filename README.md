@@ -15,6 +15,7 @@
   <img src="https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white" alt="HTML5">
   <img src="https://img.shields.io/badge/CSS3-1572B6?logo=css3&logoColor=white" alt="CSS3">
   <img src="https://img.shields.io/badge/dependencies-none-0F172A" alt="No dependencies">
+  <img src="https://img.shields.io/badge/license-MIT-22C55E" alt="MIT License">
   <img src="https://img.shields.io/badge/use-personal%20only-F43F5E" alt="Personal use only">
 </p>
 
@@ -38,6 +39,7 @@
 - [Personal use only](#personal-use-only)
 - [Built with](#built-with)
 - [Credits](#credits)
+- [License](#license)
 
 ## What it does
 
@@ -289,3 +291,11 @@ Changes in this version:
 - Pause and stop for the download queue.
 - Correct download statistics.
 - No affiliate links and no third-party proxy code. The base project had both.
+
+## License
+
+This project is released under the [MIT License](LICENSE).
+
+The MIT License covers the code and the changes written for this project. Code that comes from the projects in [Credits](#credits) keeps the license that its authors chose. The quiz export code from udemy-quiz-exporter is also under the MIT License, see [THIRD_PARTY_LICENSES.md](THIRD_PARTY_LICENSES.md).
+
+The license applies to the source code only. It gives no rights to any Udemy course content. See [Personal use only](#personal-use-only).
