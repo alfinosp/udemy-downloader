@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="Content-Security-Policy" content="script-src 'self'">
+    <title>Udemy All For One</title>
+    <style>
+        :root {
+            --bg: #0F172A;
+            --surface: #1E293B;
+            --line: #334155;
+            --text: #E2E8F0;
+            --muted: #94A3B8;
+            --accent: #14B8A6;
+            --accent-hover: #2DD4BF;
+            --ink: #042F2E;
+            --ok: #22C55E;
+            --err: #F43F5E;
+            --warn: #F59E0B;
+        }
+        * { box-sizing: border-box; }
+        body {
+            width: 320px;
+            margin: 0;
+            background: var(--bg);
+            color: var(--text);
+            font: 13px/1.45 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 14px 16px;
+            border-bottom: 1px solid var(--line);
+        }
+        .mark {
+            width: 28px;
+            height: 28px;
+            border-radius: 8px;
+            background: var(--accent);
+            color: var(--ink);
+            display: grid;
+            place-items: center;
+        }
+        .mark svg { width: 18px; height: 18px; fill: currentColor; }
+        h1 { margin: 0; font-size: 14px; font-weight: 700; flex: 1; }
+        .version { color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+
+        main { padding: 14px 16px 6px; display: flex; flex-direction: column; gap: 14px; }
+
+        .status {
+            display: flex;
+            gap: 10px;
+            align-items: flex-start;
+            padding: 12px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+        }
+        .dot { width: 8px; height: 8px; border-radius: 50%; margin-top: 6px; flex-shrink: 0; background: var(--muted); }
+        .status.ready .dot { background: var(--ok); }
+        .status.away .dot { background: var(--warn); }
+        .status strong { display: block; font-size: 13px; }
+        .status span { color: var(--muted); font-size: 12px; }
+
+        h2 {
+            margin: 0 0 8px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            color: var(--muted);
+        }
+        ol.steps { margin: 0; padding: 0; list-style: none; counter-reset: step; display: grid; gap: 6px; }
+        ol.steps li { counter-increment: step; display: flex; gap: 10px; color: var(--text); }
+        ol.steps li::before {
+            content: counter(step);
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            border: 1px solid var(--line);
+            color: var(--accent-hover);
+            font-size: 11px;
+            font-weight: 700;
+            display: grid;
+            place-items: center;
+            flex-shrink: 0;
+        }
+
+        .field { display: grid; grid-template-columns: 1fr 116px; align-items: center; gap: 8px; margin-bottom: 8px; }
+        .field label { color: var(--text); }
+        select, input[type="number"] {
+            width: 100%;
+            padding: 6px 8px;
+            background: var(--surface);
+            color: var(--text);
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            font: inherit;
+        }
+        select:focus-visible, input:focus-visible, button:focus-visible {
+            outline: 2px solid var(--accent-hover);
+            outline-offset: 1px;
+        }
+        .queue {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 10px 10px 10px 12px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+        }
+        .queue[hidden] { display: none; }
+        .queue-text { flex: 1; min-width: 0; }
+        .queue-text b { display: block; font-variant-numeric: tabular-nums; }
+        .queue-text span { display: block; color: var(--muted); font-size: 11px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .mini {
+            border: 1px solid var(--line);
+            border-radius: 7px;
+            padding: 6px 10px;
+            background: transparent;
+            color: var(--text);
+            font: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .mini:hover { border-color: var(--accent); color: var(--accent-hover); }
+        .mini.danger { color: var(--err); border-color: rgba(244, 63, 94, 0.5); }
+        .mini.danger:hover, .mini.danger.confirm { background: var(--err); border-color: var(--err); color: #fff; }
+        .seg-field { margin-bottom: 10px; }
+        .seg-label { display: block; margin-bottom: 6px; }
+        .seg {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2px;
+            padding: 3px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+        }
+        .seg button {
+            border: 0;
+            border-radius: 7px;
+            padding: 7px 4px;
+            background: transparent;
+            color: var(--muted);
+            font: inherit;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .seg button:hover { color: var(--text); }
+        .seg button[aria-checked="true"] { background: var(--accent); color: var(--ink); }
+        .saved { height: 16px; font-size: 11px; color: var(--ok); opacity: 0; transition: opacity 0.2s; }
+        .saved.show { opacity: 1; }
+
+        .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+        .stat {
+            padding: 10px;
+            background: var(--surface);
+            border: 1px solid var(--line);
+            border-radius: 10px;
+        }
+        .stat b { display: block; font-size: 16px; font-variant-numeric: tabular-nums; }
+        .stat span { color: var(--muted); font-size: 11px; }
+        .stat.err b { color: var(--err); }
+        .section-head { display: flex; align-items: center; justify-content: space-between; }
+        .link-btn {
+            background: none;
+            border: 0;
+            padding: 2px 4px;
+            color: var(--muted);
+            font: inherit;
+            font-size: 11px;
+            cursor: pointer;
+            border-radius: 4px;
+        }
+        .link-btn:hover { color: var(--err); }
+
+        footer { padding: 10px 16px 14px; color: var(--muted); font-size: 11px; }
+    </style>
+</head>
+<body>
+    <header>
+        <span class="mark"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 20h14v-2H5v2zM19 9h-4V3H9v6H5l7 7 7-7z"/></svg></span>
+        <h1>Udemy All For One</h1>
+        <span class="version" id="version"></span>
+    </header>
+
+    <main>
+        <div class="status" id="status" role="status">
+            <span class="dot" aria-hidden="true"></span>
+            <div>
+                <strong id="statusTitle">Checking this tab…</strong>
+                <span id="statusText"></span>
+            </div>
+        </div>
+
+        <section class="queue" id="queue" hidden>
+            <div class="queue-text"><b id="queueCount"></b><span id="queueNow"></span></div>
+            <button type="button" class="mini" id="queuePause">Pause</button>
+            <button type="button" class="mini danger" id="queueStop">Stop</button>
+        </section>
+
+        <section id="howTo">
+            <h2>How to use</h2>
+            <ol class="steps">
+                <li>Open a lecture in a course you own.</li>
+                <li>Use the All For One panel on the page.</li>
+                <li>Files go to Downloads/Udemy/&lt;course&gt;/Section NN.</li>
+            </ol>
+        </section>
+
+        <section>
+            <h2>Settings</h2>
+            <div class="field">
+                <label for="prefQuality">Video quality</label>
+                <select id="prefQuality">
+                    <option value="highest">Highest</option>
+                    <option value="2160">2160p (4K)</option>
+                    <option value="1080">1080p</option>
+                    <option value="720">720p</option>
+                    <option value="480">480p</option>
+                    <option value="360">360p</option>
+                    <option value="lowest">Lowest</option>
+                </select>
+            </div>
+            <div class="field">
+                <label for="autoDLDelay">Pause between lectures (s)</label>
+                <input type="number" id="autoDLDelay" value="3" min="1" max="60">
+            </div>
+            <div class="seg-field">
+                <span class="seg-label" id="modeLabel">What to save</span>
+                <div class="seg" id="downloadMode" role="radiogroup" aria-labelledby="modeLabel">
+                    <button type="button" role="radio" data-mode="both">Video + text</button>
+                    <button type="button" role="radio" data-mode="transcript">Text only</button>
+                    <button type="button" role="radio" data-mode="video">Video</button>
+                </div>
+            </div>
+            <div class="field">
+                <label for="transcriptLang">Transcript language</label>
+                <select id="transcriptLang">
+                    <option value="en">English</option>
+                    <option value="id">Indonesian</option>
+                    <option value="es">Spanish</option>
+                    <option value="pt">Portuguese</option>
+                    <option value="fr">French</option>
+                    <option value="de">German</option>
+                    <option value="ja">Japanese</option>
+                </select>
+            </div>
+            <div class="saved" id="saved" aria-live="polite">Saved</div>
+        </section>
+
+        <section>
+            <div class="section-head">
+                <h2>Your downloads</h2>
+                <button type="button" class="link-btn" id="resetStatsBtn">Reset</button>
+            </div>
+            <div class="stats">
+                <div class="stat"><b id="downloadCount">0</b><span>files</span></div>
+                <div class="stat"><b id="downloadSize">0 MB</b><span>size</span></div>
+                <div class="stat err"><b id="errorCount">0</b><span>failed</span></div>
+            </div>
+        </section>
+    </main>
+
+    <footer>For personal, offline use of courses you bought.</footer>
+
+    <script src="popup.js"></script>
+</body>
+</html>

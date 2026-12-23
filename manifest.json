@@ -1,0 +1,51 @@
+{
+   "manifest_version": 3,
+   "name": "Udemy All For One",
+   "short_name": "All For One",
+   "version": "1.2.0",
+   "minimum_chrome_version": "88",
+   "description": "Save lectures, text, quizzes and resources from Udemy courses you own, one lecture or the whole course.",
+   "author": "alfinosp",
+   "icons": {
+      "16": "images/icon16.png",
+      "32": "images/icon32.png",
+      "48": "images/icon48.png",
+      "128": "images/icon128.png"
+   },
+   "action": {
+      "default_icon": {
+         "16": "images/icon16.png",
+         "32": "images/icon32.png",
+         "48": "images/icon48.png",
+         "128": "images/icon128.png"
+      },
+      "default_popup": "popup.html",
+      "default_title": "Udemy All For One"
+   },
+   "background": {
+      "service_worker": "background.js"
+   },
+   "content_scripts": [
+      {
+         "matches": [
+            "https://www.udemy.com/course/*"
+         ],
+         "js": [
+            "content.js"
+         ],
+         "run_at": "document_end"
+      }
+   ],
+   "permissions": [
+      "downloads",
+      "storage",
+      "activeTab"
+   ],
+   "host_permissions": [
+      "https://www.udemy.com/*",
+      "https://*.udemycdn.com/*"
+   ],
+   "content_security_policy": {
+      "extension_pages": "script-src 'self'; object-src 'self'; media-src *"
+   }
+}
